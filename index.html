@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1학년 영어 말하기·듣기 수행평가 - 나의 미래 인터뷰</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        h2 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 20px;
+            font-weight: normal;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .info-box p {
+            margin: 8px 0;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .info-box strong {
+            color: #667eea;
+        }
+
+        .start-section {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-exit {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 10px 25px;
+            font-size: 16px;
+            margin-left: 10px;
+        }
+
+        .btn-guide {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            padding: 12px 35px;
+            font-size: 17px;
+            margin-right: 10px;
+        }
+
+        .interview-section {
+            display: none;
+        }
+
+        .interview-section.active {
+            display: block;
+        }
+
+        .question-display {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 10px;
+            margin: 20px 0;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .question-number {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .step-indicator {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .step-indicator.listening {
+            background: #4CAF50;
+        }
+
+        .step-indicator.speaking {
+            background: #FF9800;
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .instruction-text {
+            color: #555;
+            font-size: 18px;
+            text-align: center;
+            line-height: 1.8;
+            margin-top: 20px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .audio-status {
+            text-align: center;
+            color: #667eea;
+            font-size: 16px;
+            margin: 15px 0;
+            min-height: 24px;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            background: #e9ecef;
+            height: 10px;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .completion-section {
+            display: none;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .completion-section.active {
+            display: block;
+        }
+
+        .completion-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .completion-section h3 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .completion-section p {
+            color: #666;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .summary-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .summary-box h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .summary-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .summary-box li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e9ecef;
+            color: #555;
+        }
+
+        .summary-box li:last-child {
+            border-bottom: none;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+
+            .btn {
+                padding: 12px 30px;
+                font-size: 16px;
+            }
+
+            .question-display {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>1학년 영어 말하기·듣기 수행평가</h1>
+        <h2>나의 미래 인터뷰 (Dear Future Me)</h2>
+
+        <div class="info-box">
+            <p><strong>평가 방법:</strong> 5개 카테고리에서 각 1개씩 총 5개의 질문이 무작위로 선택됩니다.</p>
+            <p><strong>진행 방법:</strong></p>
+            <p style="margin-left: 20px;">1단계 (듣기): 질문을 듣고 무엇을 묻는지 영어 또는 한국어로 설명</p>
+            <p style="margin-left: 20px;">2단계 (말하기): 질문에 대한 답변을 영어로 말하기</p>
+            <p><strong>제한 시간:</strong> 각 단계마다 15초 (시간 초과 시 벨 소리)</p>
+            <p><strong>카테고리:</strong> Jobs, Life, Hobbies, Community Activities, Skills</p>
+        </div>
+
+        <!-- 시작 화면 -->
+        <div class="start-section" id="startSection">
+            <button class="btn btn-guide" id="guideBtn">🔊 설명 듣기</button>
+            <button class="btn" id="startBtn">수행평가 시작</button>
+        </div>
+
+        <!-- 인터뷰 진행 화면 -->
+        <div class="interview-section" id="interviewSection">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+
+            <div class="question-display">
+                <span class="category-badge" id="categoryBadge">Category</span>
+                <div class="question-number" id="questionNumber">Question 1 of 5</div>
+                <span class="step-indicator" id="stepIndicator">Step 1: Listening</span>
+                <div class="instruction-text" id="instructionText">질문을 들려드립니다. 잠시만 기다려주세요...</div>
+            </div>
+
+            <div class="audio-status" id="audioStatus"></div>
+
+            <div class="controls">
+                <button class="btn" id="replayBtn">다시 듣기</button>
+                <button class="btn" id="nextBtn">다음 단계</button>
+                <button class="btn btn-exit" id="exitBtn">종료</button>
+            </div>
+        </div>
+
+        <!-- 완료 화면 -->
+        <div class="completion-section" id="completionSection">
+            <div class="completion-icon">✅</div>
+            <h3>수행평가가 완료되었습니다!</h3>
+            <p>총 5개의 질문에 모두 답변하셨습니다.<br>수고하셨습니다!</p>
+
+            <div class="summary-box">
+                <h4>답변한 질문 목록</h4>
+                <ul id="questionSummary"></ul>
+            </div>
+
+            <div style="margin-top: 30px;">
+                <button class="btn" id="restartBtn">다시 시작하기</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 질문 데이터
+        const questions = {
+            jobs: [
+                { id: 'cat1_q1', text: 'Think about your future. What job do you want to have?' },
+                { id: 'cat1_q2', text: 'Many students have a dream job. Why do you want to have that job?' },
+                { id: 'cat1_q3', text: 'You need to prepare for your job. What will you do to get your dream job?' }
+            ],
+            life: [
+                { id: 'cat2_q1', text: 'Imagine your life in 10 years. Where do you want to live in the future?' },
+                { id: 'cat2_q2', text: 'Think about your future home. What kind of house do you want to live in?' },
+                { id: 'cat2_q3', text: 'Think about your future life. What do you want to do every day?' }
+            ],
+            hobbies: [
+                { id: 'cat3_q1', text: 'Hobbies make us happy. What hobby do you want to have in the future?' },
+                { id: 'cat3_q2', text: 'You have a hobby now. Will you keep your hobby in the future?' },
+                { id: 'cat3_q3', text: 'Learning new things is fun. What new thing do you want to try in the future?' }
+            ],
+            community: [
+                { id: 'cat4_q1', text: 'Helping others is important. What do you want to do for your community?' },
+                { id: 'cat4_q2', text: 'We can make the world better. How will you help people in the future?' },
+                { id: 'cat4_q3', text: 'Communities need good people. What do you want to do to help others?' }
+            ],
+            skills: [
+                { id: 'cat5_q1', text: 'Skills are important for the future. What skill do you want to learn?' },
+                { id: 'cat5_q2', text: 'Languages help us talk with people. What language do you want to study?' },
+                { id: 'cat5_q3', text: 'We can always get better. What do you want to improve for your future?' }
+            ]
+        };
+
+        const categoryNames = {
+            jobs: 'Jobs',
+            life: 'Life',
+            hobbies: 'Hobbies',
+            community: 'Community Activities',
+            skills: 'Skills'
+        };
+
+        let selectedQuestions = [];
+        let currentQuestionIndex = 0;
+        let currentStep = 'listening'; // 'listening' or 'speaking'
+        let currentAudio = null;
+        let timer = null;
+        let guideAudio = null;
+
+        // 벨 소리 생성 (Web Audio API)
+        function playBell() {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+
+            oscillator.frequency.value = 800;
+            oscillator.type = 'sine';
+
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.5);
+        }
+
+        // 타이머 시작 (15초)
+        function startTimer() {
+            if (timer) clearTimeout(timer);
+
+            timer = setTimeout(() => {
+                playBell();
+                document.getElementById('audioStatus').textContent = '⏰ 시간이 종료되었습니다';
+            }, 15000);
+        }
+
+        // 타이머 정지
+        function stopTimer() {
+            if (timer) {
+                clearTimeout(timer);
+                timer = null;
+            }
+        }
+
+        // 무작위 질문 선택
+        function selectRandomQuestions() {
+            selectedQuestions = [];
+            const categories = Object.keys(questions);
+
+            categories.forEach(category => {
+                const categoryQuestions = questions[category];
+                const randomIndex = Math.floor(Math.random() * categoryQuestions.length);
+                selectedQuestions.push({
+                    category: category,
+                    question: categoryQuestions[randomIndex]
+                });
+            });
+        }
+
+        // 오디오 재생
+        function playAudio(audioFile) {
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+
+            const audioPath = `음원/${audioFile}.mp3`;
+            currentAudio = new Audio(audioPath);
+
+            document.getElementById('audioStatus').textContent = '🔊 음원을 재생하고 있습니다...';
+
+            currentAudio.play().catch(error => {
+                console.error('Audio playback error:', error);
+                document.getElementById('audioStatus').textContent = '⚠️ 오디오 재생 중 오류가 발생했습니다.';
+            });
+
+            currentAudio.onended = function() {
+                document.getElementById('audioStatus').textContent = '✅ 음원 재생 완료';
+                startTimer();
+            };
+
+            currentAudio.onerror = function() {
+                document.getElementById('audioStatus').textContent = '⚠️ 오디오 파일을 찾을 수 없습니다.';
+            };
+        }
+
+        // 질문 표시
+        function displayQuestion() {
+            if (currentQuestionIndex >= selectedQuestions.length) {
+                showCompletion();
+                return;
+            }
+
+            const current = selectedQuestions[currentQuestionIndex];
+            const category = current.category;
+
+            document.getElementById('categoryBadge').textContent = categoryNames[category];
+            document.getElementById('questionNumber').textContent = `Question ${currentQuestionIndex + 1} of 5`;
+
+            // 진행률 업데이트
+            const totalSteps = selectedQuestions.length * 2; // 각 질문당 2단계
+            const currentStepNumber = (currentQuestionIndex * 2) + (currentStep === 'speaking' ? 2 : 1);
+            const progress = (currentStepNumber / totalSteps) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+
+            if (currentStep === 'listening') {
+                // 듣기 단계
+                document.getElementById('stepIndicator').textContent = 'Step 1: Listening (듣기)';
+                document.getElementById('stepIndicator').className = 'step-indicator listening';
+                document.getElementById('instructionText').textContent = '질문을 듣고 무엇을 묻는지 영어 또는 한국어로 설명해 주세요.';
+                document.getElementById('nextBtn').textContent = '다음 단계';
+                document.getElementById('nextBtn').style.display = 'inline-block';
+
+                // 오디오 재생
+                playAudio(current.question.id);
+            } else {
+                // 말하기 단계
+                document.getElementById('stepIndicator').textContent = 'Step 2: Speaking (말하기)';
+                document.getElementById('stepIndicator').className = 'step-indicator speaking';
+                document.getElementById('instructionText').textContent = '이제 질문에 대한 답변을 영어로 말해 주세요.';
+
+                // 마지막 질문의 말하기 단계인지 확인
+                if (currentQuestionIndex === selectedQuestions.length - 1) {
+                    document.getElementById('nextBtn').textContent = '완료';
+                } else {
+                    document.getElementById('nextBtn').textContent = '다음 질문';
+                }
+                document.getElementById('nextBtn').style.display = 'inline-block';
+
+                // 말하기 단계에서도 질문을 다시 재생
+                playAudio(current.question.id);
+            }
+        }
+
+        // 완료 화면 표시
+        function showCompletion() {
+            stopTimer();
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+
+            document.getElementById('interviewSection').classList.remove('active');
+            document.getElementById('completionSection').classList.add('active');
+
+            // 질문 요약 표시
+            const summaryList = document.getElementById('questionSummary');
+            summaryList.innerHTML = '';
+
+            selectedQuestions.forEach((item, index) => {
+                const li = document.createElement('li');
+                li.textContent = `${index + 1}. [${categoryNames[item.category]}] ${item.question.text}`;
+                summaryList.appendChild(li);
+            });
+        }
+
+        // 안내 음성 재생
+        document.getElementById('guideBtn').addEventListener('click', function() {
+            if (guideAudio && !guideAudio.paused) {
+                // 이미 재생 중이면 정지
+                guideAudio.pause();
+                guideAudio.currentTime = 0;
+                this.textContent = '🔊 설명 듣기';
+            } else {
+                // 재생 시작
+                if (!guideAudio) {
+                    guideAudio = new Audio('음원/guide_korean.mp3');
+
+                    guideAudio.onended = function() {
+                        document.getElementById('guideBtn').textContent = '🔊 설명 듣기';
+                    };
+
+                    guideAudio.onerror = function() {
+                        alert('안내 음성 파일을 찾을 수 없습니다.');
+                    };
+                }
+
+                guideAudio.play().catch(error => {
+                    console.error('Guide audio playback error:', error);
+                    alert('안내 음성 재생 중 오류가 발생했습니다.');
+                });
+
+                this.textContent = '⏸️ 정지';
+            }
+        });
+
+        // 이벤트 리스너
+        document.getElementById('startBtn').addEventListener('click', function() {
+            // 안내 음성 정지
+            if (guideAudio && !guideAudio.paused) {
+                guideAudio.pause();
+                guideAudio.currentTime = 0;
+            }
+
+            selectRandomQuestions();
+            currentQuestionIndex = 0;
+            currentStep = 'listening';
+
+            document.getElementById('startSection').style.display = 'none';
+            document.getElementById('interviewSection').classList.add('active');
+
+            displayQuestion();
+        });
+
+        document.getElementById('replayBtn').addEventListener('click', function() {
+            stopTimer();
+            if (currentQuestionIndex < selectedQuestions.length) {
+                const current = selectedQuestions[currentQuestionIndex];
+                playAudio(current.question.id);
+            }
+        });
+
+        document.getElementById('nextBtn').addEventListener('click', function() {
+            stopTimer();
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+
+            if (currentStep === 'listening') {
+                // 듣기 -> 말하기 단계로
+                currentStep = 'speaking';
+                displayQuestion();
+            } else {
+                // 말하기 완료 -> 다음 질문의 듣기 단계로
+                currentQuestionIndex++;
+                currentStep = 'listening';
+                displayQuestion();
+            }
+        });
+
+        document.getElementById('exitBtn').addEventListener('click', function() {
+            if (confirm('정말 종료하시겠습니까? 진행 중인 내용은 저장되지 않습니다.')) {
+                location.reload();
+            }
+        });
+
+        document.getElementById('restartBtn').addEventListener('click', function() {
+            location.reload();
+        });
+    </script>
+</body>
+</html>
